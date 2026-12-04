@@ -1,5 +1,7 @@
 ---
-title: Slides Test
+title: |-
+  Slides Test\
+  with `match` and `case`
 subtitle: Presentation Subtitle
 author:
   - name: Slide Author

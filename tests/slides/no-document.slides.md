@@ -1,5 +1,6 @@
 ---
 title: Slides Without a Document Number
+pagetitle: Custom Slide Page Title
 author:
   - name: Slide Author
     email: <slides@example.com>

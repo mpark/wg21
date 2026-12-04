@@ -235,6 +235,14 @@ def slide_title_box(doc):
 def prepare(doc):
     process_subs(doc, doc.get_metadata('from'))
 
+    if 'title' in doc.metadata:
+        title = pf.convert_text(
+            pf.Plain(*doc.metadata['title'].content),
+            input_format='panflute',
+            output_format='markdown+hard_line_breaks').replace('\n', ' ')
+        doc.metadata.setdefault('pagetitle', title)   # HTML
+        doc.metadata.setdefault('title-meta', title)  # PDF
+
     if doc.format == 'revealjs':
         slide_title_box(doc)
         return
@@ -251,13 +259,6 @@ def prepare(doc):
     else:
         pf.debug(f"""[WARNING] mpark/wg21: Document number '{document}' is an unrecognized format; expected "{document_pattern}".
           This just means that [Latest] and [Status] links will be missing.""")
-
-    title = pf.convert_text(
-        pf.Plain(*doc.metadata['title'].content),
-        input_format='panflute',
-        output_format='markdown+hard_line_breaks').replace('\n', ' ')
-    doc.metadata['pagetitle'] = title   # HTML
-    doc.metadata['title-meta'] = title  # PDF
 
 def soul(elem, doc):
     # Pandoc 3.x uses the soul package to do strikeouts with \st, underlines
