@@ -201,7 +201,7 @@ def slide_title_box(doc):
         return content
 
     rows = []
-    for name, label in [('document', 'Document #:'), ('slides-for', 'Paper:')]:
+    for name, label in [('document', 'Document #:'), ('slides-for', 'Slides for:')]:
         if not (identifier := doc.get_metadata(name)):
             continue
         identifier = str(identifier)
