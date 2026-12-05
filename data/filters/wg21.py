@@ -200,22 +200,28 @@ def slide_title_box(doc):
             content.extend(inlines(item))
         return content
 
-    rows = [row('Date:', value(values('date')))]
-    if project := doc.get_metadata('project'):
-        rows.append(row('Project:', value([project])))
-    if document := doc.get_metadata('document'):
-        document_value = [pf.Str(str(document))]
-        if number := re.match(document_pattern, str(document).upper()):
+    rows = []
+    for name, label in [('document', 'Document #:'), ('slides-for', 'Paper:')]:
+        if not (identifier := doc.get_metadata(name)):
+            continue
+        identifier = str(identifier)
+        content = [pf.Str(identifier)]
+        if name == 'slides-for':
+            content = [pf.Link(*content, url=f'https://wg21.link/{identifier}')]
+        if number := re.match(document_pattern, identifier.upper()):
             number = number.group(1)
-            for label, suffix in [('Latest', ''), ('Status', '/status')]:
-                document_value.extend([
+            for link_label, suffix in [('Latest', ''), ('Status', '/status')]:
+                content.extend([
                     pf.Space(),
                     pf.Link(
-                        pf.Str(label),
+                        pf.Str(link_label),
                         url=f'https://wg21.link/P{number}{suffix}',
                         classes=['document-link']),
                 ])
-        rows.insert(0, row('Document #:', document_value))
+        rows.append(row(label, content))
+    rows.append(row('Date:', value(values('date'))))
+    if project := doc.get_metadata('project'):
+        rows.append(row('Project:', value([project])))
     if audience := values('audience'):
         rows.append(row('Audience:', value(audience)))
     if author := values('author'):

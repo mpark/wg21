@@ -7,6 +7,7 @@ author:
   - name: Slide Author
     email: <slides@example.com>
 document: D1234R5
+slides-for: P2688R6
 date: today
 project: Programming Language C
 audience: WG21

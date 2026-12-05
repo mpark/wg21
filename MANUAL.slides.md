@@ -162,6 +162,10 @@ author:
 ```
 :::
 
+For slides accompanying a paper, `slides-for` links to the specified revision
+and adds Latest and Status links. Omit `document` until the slides receive
+their own document number.
+
 ## Section Title
 
 A [level-one heading][Headings] starts a section with a title slide.

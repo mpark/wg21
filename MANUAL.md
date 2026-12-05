@@ -347,6 +347,18 @@ project: false
 The optional `source` metadata adds a link to the paper's source file on
 GitHub.
 
+For slides, `document` is the slides' own document number. The optional
+`slides-for` field identifies the paper they accompany:
+
+```yaml
+document: PXXXXR0  # Replace XXXX with the slides' assigned number.
+slides-for: P2688R6
+```
+
+The `slides-for` value links to the specified revision. Both fields add Latest
+and Status links for their respective documents. Omit `document` until the
+slides receive their own document number.
+
 YAML lists can be used to specify multiple audiences and authors:
 
 ```diff
